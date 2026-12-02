@@ -9,7 +9,7 @@ CREATE TABLE heritage_questions_grade2 (
     feature_1 TEXT NOT NULL,
     feature_2 TEXT NOT NULL,
     feature_3 TEXT NOT NULL,
-    tag_country VARCHAR(100),
+    tag_country VARCHAR(300),
     tag_criterion VARCHAR(20),
     tag_type VARCHAR(50),
     tag_special VARCHAR(50),
