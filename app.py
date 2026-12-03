@@ -37,7 +37,7 @@ def index():
             grouped_chapters[row["chapter"]].append(row)
 
         chapters_data = [
-            {"chapter": chapter_name, "items": items}
+            {"chapter": chapter_name, "heritages": items}
             for chapter_name, items in grouped_chapters.items()
         ]
         db_status = "MySQLデータベースへの接続に成功しました！"
