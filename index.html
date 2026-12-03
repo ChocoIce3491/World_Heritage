@@ -5,9 +5,56 @@
     <title>世界遺産検定対策アプリ</title>
     <style>
         body { font-family: sans-serif; margin: 20px; background: #f9f9f9; }
-        .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        h2 { color: #333; margin-top: 0; }
-        .tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin-right: 5px; }
+        details.chapter-box {
+            background: white;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        summary.chapter-header {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px 18px;
+            background: #eef6ff;
+            color: #1e3a8a;
+            font-weight: bold;
+            font-size: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary.chapter-header::-webkit-details-marker { display: none; }
+        summary.chapter-header:hover { background: #dbeafe; }
+        .chapter-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #475569;
+            background: white;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .chapter-body { padding: 14px 18px; }
+        .card {
+            background: #fafafa;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .card:last-child { margin-bottom: 0; }
+        h2 { color: #333; margin-top: 0; font-size: 18px; }
+        .tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+            margin-bottom: 4px;
+        }
+        ul { margin-bottom: 0; }
     </style>
 </head>
 <body>
@@ -15,22 +62,32 @@
     <p style="color: green; font-weight: bold;">{{ db_status }}</p>
     <p>登録件数: {{ heritages | length }} 件</p>
 
-    {% for h in heritages %}
-    <div class="card">
-        <h2>{{ h.heritage_name }} <span style="font-size: 14px; color: #666;">({{ h.chapter }})</span></h2>
-        <div>
-            <span class="tag">国: {{ h.tag_country }}</span>
-            <span class="tag">種別: {{ h.tag_type }}</span>
-            {% if h.tag_special %}<span class="tag" style="background: #fee2e2; color: #991b1b;">{{ h.tag_special }}</span>{% endif %}
-            <span class="tag">系統: {{ h.tag_others }}</span>
-            <span class="tag">基準: {{ h.tag_criterion }}</span>
+    {% for chapter_name, items in heritages | groupby('chapter') %}
+    <details class="chapter-box">
+        <summary class="chapter-header">
+            <span>{{ chapter_name }}</span>
+            <span class="chapter-count">{{ items | length }} 件</span>
+        </summary>
+        <div class="chapter-body">
+            {% for h in items %}
+            <div class="card">
+                <h2>{{ h.heritage_name }}</h2>
+                <div>
+                    <span class="tag">国: {{ h.tag_country }}</span>
+                    <span class="tag">種別: {{ h.tag_type }}</span>
+                    {% if h.tag_special %}<span class="tag" style="background: #fee2e2; color: #991b1b;">{{ h.tag_special }}</span>{% endif %}
+                    <span class="tag">系統: {{ h.tag_others }}</span>
+                    <span class="tag">基準: {{ h.tag_criterion }}</span>
+                </div>
+                <ul>
+                    <li>{{ h.feature_1 }}</li>
+                    <li>{{ h.feature_2 }}</li>
+                    <li>{{ h.feature_3 }}</li>
+                </ul>
+            </div>
+            {% endfor %}
         </div>
-        <ul>
-            <li>{{ h.feature_1 }}</li>
-            <li>{{ h.feature_2 }}</li>
-            <li>{{ h.feature_3 }}</li>
-        </ul>
-    </div>
+    </details>
     {% endfor %}
 </body>
 </html>
