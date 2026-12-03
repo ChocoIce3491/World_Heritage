@@ -60,16 +60,16 @@
 <body>
     <h1>世界遺産検定対策アプリへようこそ</h1>
     <p style="color: green; font-weight: bold;">{{ db_status }}</p>
-    <p>登録件数: {{ heritages | length }} 件</p>
+<p>登録件数: {{ chapters_data | sum(attribute='items', start=[]) | length }} 件</p>
 
-    {% for chapter_name, items in heritages | groupby('chapter') %}
+    {% for ch in chapters_data %}
     <details class="chapter-box">
         <summary class="chapter-header">
-            <span>{{ chapter_name }}</span>
-            <span class="chapter-count">{{ items | length }} 件</span>
+            <span>{{ ch.chapter }}</span>
+            <span class="chapter-count">{{ ch.items | length }} 件</span>
         </summary>
         <div class="chapter-body">
-            {% for h in items %}
+            {% for h in ch.items %}
             <div class="card">
                 <h2>{{ h.heritage_name }}</h2>
                 <div>
