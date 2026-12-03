@@ -9,12 +9,19 @@
         .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 14px; color: #666; }
         .header-nav a { color: #2563eb; text-decoration: none; }
         .header-nav a:hover { text-decoration: underline; }
-        
-        .score-board { display: flex; justify-content: space-around; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; color: #334155; font-weight: bold; }
+
+        .mode-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f1f5f9; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+        .mode-buttons { display: flex; gap: 8px; align-items: center; }
+        .mode-btn { text-decoration: none; padding: 5px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-weight: bold; transition: all 0.15s ease; }
+        .mode-btn:hover { background: #e2e8f0; }
+        .mode-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+        .progress-label { font-weight: bold; color: #1e293b; }
+
+        .score-board { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; color: #334155; font-weight: bold; }
         .score-board span span { color: #2563eb; }
 
         h1 { font-size: 22px; color: #1e293b; margin-top: 0; margin-bottom: 20px; }
-        
+
         .hint-box { background: #f8fafc; border-left: 4px solid #3b82f6; padding: 15px 20px; border-radius: 0 8px 8px 0; margin-bottom: 25px; }
         .hint-box p { margin: 0 0 10px 0; font-weight: bold; color: #334155; }
         .hint-list { margin: 0; padding-left: 20px; color: #475569; line-height: 1.6; }
@@ -23,7 +30,7 @@
         .choices-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
         .choice-btn { background: #ffffff; border: 2px solid #e2e8f0; padding: 14px 18px; border-radius: 8px; font-size: 16px; color: #334155; text-align: left; cursor: pointer; transition: all 0.2s ease; }
         .choice-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
-        
+
         .choice-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #166534 !important; font-weight: bold; }
         .choice-btn.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
         .choice-btn:disabled { cursor: default; }
@@ -33,21 +40,24 @@
         .result-box.incorrect-result { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
         .result-box h3 { margin: 0 0 8px 0; font-size: 20px; }
 
-        /* 結果ボックス内のタグ・情報エリア */
         .result-meta { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(0, 0, 0, 0.12); text-align: left; font-size: 14px; color: #1e293b; }
         .meta-row { margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .meta-row:last-child { margin-bottom: 0; }
         .meta-label { font-weight: bold; color: #475569; min-width: 84px; }
-        .tag-chip { display: inline-block; background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(0, 0, 0, 0.12); padding: 2px 10px; border-radius: 14px; font-size: 12px; font-weight: 600; color: #0f172a; }
-        .tag-chip.category-chip { background: #e0e7ff; border-color: #c7d2fe; color: #3730a3; }
-        
-        .btn-group { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
-        .next-btn { display: inline-block; background: #2563eb; color: white; padding: 12px 25px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: background 0.2s; }
+        .tag-chip { display: inline-block; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.12); padding: 2px 10px; border-radius: 14px; font-size: 12px; font-weight: 600; color: #0f172a; }
+        .tag-chip.special-chip { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+        .btn-group { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+        .next-btn { display: inline-block; background: #2563eb; color: white; border: none; padding: 12px 25px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
         .next-btn:hover { background: #1d4ed8; }
         .reset-score-btn { background: #e2e8f0; color: #475569; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
         .reset-score-btn:hover { background: #cbd5e1; }
 
         .tag-badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 15px; }
-        
+
+        .summary-box { display: none; text-align: center; padding: 25px 15px; }
+        .summary-score { font-size: 28px; font-weight: bold; color: #1e293b; margin: 14px 0; }
+
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
@@ -58,123 +68,149 @@
             <a href="/">🏠 一覧に戻る</a>
         </div>
 
+        <div class="mode-bar">
+            <div class="mode-buttons">
+                <span>模擬試験モード:</span>
+                <a href="/quiz?count=10" class="mode-btn {% if question_count == 10 %}active{% endif %}">10問</a>
+                <a href="/quiz?count=30" class="mode-btn {% if question_count == 30 %}active{% endif %}">30問</a>
+                <a href="/quiz?count=60" class="mode-btn {% if question_count == 60 %}active{% endif %}">60問</a>
+            </div>
+            <span class="progress-label" id="progress-text">第 1 / {{ questions | length }} 問</span>
+        </div>
+
         <div class="score-board">
             <span>正解数: <span id="correct-count">0</span> / <span id="total-count">0</span> 問</span>
             <span>連続正解: <span id="streak-count">0</span> 連勝 🔥</span>
-            <button class="reset-score-btn" onclick="resetScore()">スコアをリセット</button>
+            <button class="reset-score-btn" onclick="resetSession()">最初からやり直す</button>
         </div>
 
-        <span class="tag-badge">系統: {{ correct_item.tag_others or '未設定' }}</span>
-        <h1>この世界遺産はどれでしょう？</h1>
+        <div id="question-area">
+            <span class="tag-badge" id="tag-others-badge">系統: -</span>
+            <h1>この世界遺産はどれでしょう？</h1>
 
-        <div class="hint-box">
-            <p>📌 特徴ヒント</p>
-            <ul class="hint-list">
-                <li>{{ correct_item.feature_1 }}</li>
-                <li>{{ correct_item.feature_2 }}</li>
-                <li>{{ correct_item.feature_3 }}</li>
-            </ul>
-        </div>
-
-        <h3>選択肢から選んでください：</h3>
-        <div class="choices-container" id="choices-group">
-            {% for c in choices %}
-                <button class="choice-btn" data-choice="{{ c }}" data-correct="{{ correct_item.heritage_name }}" onclick="checkAnswer(this)">{{ c }}</button>
-            {% endfor %}
-        </div>
-
-        <div id="result-box" class="result-box">
-            <h3 id="result-title"></h3>
-            <p>正解は <b>{{ correct_item.heritage_name }}</b> でした！</p>
-
-            <!-- tag_others 以外のタグ・補足情報を表示 -->
-            <div class="result-meta">
-                <div class="meta-row">
-                    <span class="meta-label">その他タグ:</span>
-                    {% if correct_item.tag_category %}
-                        {% for t in correct_item.tag_category.split(',') %}
-                            {% if t.strip() %}
-                                <span class="tag-chip category-chip">{{ t.strip() }}</span>
-                            {% endif %}
-                        {% endfor %}
-                    {% else %}
-                        <span class="tag-chip">なし</span>
-                    {% endif %}
-                </div>
-                {% if correct_item.heritage_type %}
-                <div class="meta-row">
-                    <span class="meta-label">遺産種別:</span>
-                    <span class="tag-chip">{{ correct_item.heritage_type }}</span>
-                </div>
-                {% endif %}
-                {% if correct_item.country %}
-                <div class="meta-row">
-                    <span class="meta-label">国・地域:</span>
-                    <span class="tag-chip">{{ correct_item.country }}</span>
-                </div>
-                {% endif %}
-                {% if correct_item.criteria %}
-                <div class="meta-row">
-                    <span class="meta-label">登録基準:</span>
-                    <span class="tag-chip">{{ correct_item.criteria }}</span>
-                </div>
-                {% endif %}
+            <div class="hint-box">
+                <p>📌 特徴ヒント</p>
+                <ul class="hint-list" id="hint-list"></ul>
             </div>
 
+            <h3>選択肢から選んでください：</h3>
+            <div class="choices-container" id="choices-group"></div>
+
+            <div id="result-box" class="result-box">
+                <h3 id="result-title"></h3>
+                <p id="result-answer-text"></p>
+
+                <div class="result-meta" id="result-meta"></div>
+
+                <div class="btn-group">
+                    <button type="button" class="next-btn" id="next-question-btn" onclick="goNextQuestion()">次の問題へ進む ➔</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="summary-box" class="summary-box">
+            <h2>模擬試験 結果発表</h2>
+            <p id="summary-mode-text"></p>
+            <div class="summary-score" id="summary-score-text"></div>
+            <p id="summary-rate-text"></p>
             <div class="btn-group">
-                <a href="/quiz" class="next-btn">次の問題へ進む ➔</a>
+                <button type="button" class="next-btn" onclick="resetSession()">もう一度挑戦する</button>
+                <a href="/" class="mode-btn">一覧に戻る</a>
             </div>
         </div>
     </div>
 
     <script>
+        const quizQuestions = {{ questions | tojson }};
+        let currentIndex = 0;
+        let sessionCorrect = 0;
+        let sessionAnswered = 0;
+        let streak = 0;
+
         document.addEventListener("DOMContentLoaded", () => {
-            updateScoreDisplay();
+            renderQuestion(0);
+            updateScoreboard();
         });
 
-        function getScoreData() {
-            let correct = parseInt(sessionStorage.getItem('quiz_correct') || '0');
-            let total = parseInt(sessionStorage.getItem('quiz_total') || '0');
-            let streak = parseInt(sessionStorage.getItem('quiz_streak') || '0');
-            return { correct, total, streak };
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function saveScoreData(correct, total, streak) {
-            sessionStorage.setItem('quiz_correct', correct);
-            sessionStorage.setItem('quiz_total', total);
-            sessionStorage.setItem('quiz_streak', streak);
+        function renderChips(rawValue, isSpecial = false) {
+            if (!rawValue || !String(rawValue).trim()) {
+                return `<span class="tag-chip">なし</span>`;
+            }
+            const parts = String(rawValue).split(',').map(s => s.trim()).filter(Boolean);
+            if (!parts.length) {
+                return `<span class="tag-chip">なし</span>`;
+            }
+            const extraClass = isSpecial ? ' special-chip' : '';
+            return parts.map(p => `<span class="tag-chip${extraClass}">${escapeHtml(p)}</span>`).join('');
         }
 
-        function updateScoreDisplay() {
-            const data = getScoreData();
-            document.getElementById('correct-count').innerText = data.correct;
-            document.getElementById('total-count').innerText = data.total;
-            document.getElementById('streak-count').innerText = data.streak;
+        function renderQuestion(index) {
+            const q = quizQuestions[index];
+            const item = q.correct_item;
+
+            document.getElementById('progress-text').innerText = `第 ${index + 1} / ${quizQuestions.length} 問`;
+            document.getElementById('tag-others-badge').innerText = `系統: ${item.tag_others || '未設定'}`;
+
+            const hintList = document.getElementById('hint-list');
+            hintList.innerHTML = [item.feature_1, item.feature_2, item.feature_3]
+                .filter(Boolean)
+                .map(f => `<li>${escapeHtml(f)}</li>`)
+                .join('');
+
+            const choicesGroup = document.getElementById('choices-group');
+            choicesGroup.innerHTML = '';
+            q.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn';
+                btn.setAttribute('data-choice', choice);
+                btn.setAttribute('data-correct', item.heritage_name);
+                btn.innerText = choice;
+                btn.onclick = () => checkAnswer(btn, item);
+                choicesGroup.appendChild(btn);
+            });
+
+            const resultBox = document.getElementById('result-box');
+            resultBox.style.display = 'none';
+            resultBox.className = 'result-box';
         }
 
-        function checkAnswer(buttonElement) {
+        function updateScoreboard() {
+            document.getElementById('correct-count').innerText = sessionCorrect;
+            document.getElementById('total-count').innerText = sessionAnswered;
+            document.getElementById('streak-count').innerText = streak;
+        }
+
+        function checkAnswer(buttonElement, item) {
             const selectedChoice = buttonElement.getAttribute('data-choice');
-            const correctAnswer = buttonElement.getAttribute('data-correct');
+            const correctAnswer = item.heritage_name;
 
             const buttons = document.querySelectorAll('.choice-btn');
             buttons.forEach(btn => btn.disabled = true);
 
-            let data = getScoreData();
-            data.total += 1;
+            sessionAnswered += 1;
 
             const resultBox = document.getElementById('result-box');
             const resultTitle = document.getElementById('result-title');
+            const resultAnswerText = document.getElementById('result-answer-text');
 
             if (selectedChoice === correctAnswer) {
-                data.correct += 1;
-                data.streak += 1;
-
+                sessionCorrect += 1;
+                streak += 1;
                 buttonElement.classList.add('correct');
                 resultBox.classList.add('correct-result');
                 resultTitle.innerHTML = '正解！ 🎉';
             } else {
-                data.streak = 0;
-
+                streak = 0;
                 buttonElement.classList.add('incorrect');
                 resultBox.classList.add('incorrect-result');
                 resultTitle.innerHTML = '残念…不正解です 😢';
@@ -186,17 +222,67 @@
                 });
             }
 
-            saveScoreData(data.correct, data.total, data.streak);
-            updateScoreDisplay();
+            resultAnswerText.innerHTML = `正解は <b>${escapeHtml(correctAnswer)}</b> でした！`;
 
+            document.getElementById('result-meta').innerHTML = `
+                <div class="meta-row">
+                    <span class="meta-label">国名:</span>
+                    ${renderChips(item.tag_country)}
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">登録基準:</span>
+                    ${renderChips(item.tag_criterion)}
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">タイプ:</span>
+                    ${renderChips(item.tag_type)}
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">特殊:</span>
+                    ${renderChips(item.tag_special, Boolean(item.tag_special))}
+                </div>
+            `;
+
+            const nextBtn = document.getElementById('next-question-btn');
+            if (currentIndex + 1 >= quizQuestions.length) {
+                nextBtn.innerText = '結果を見る ➔';
+            } else {
+                nextBtn.innerText = '次の問題へ進む ➔';
+            }
+
+            updateScoreboard();
             resultBox.style.display = 'block';
         }
 
-        function resetScore() {
-            sessionStorage.removeItem('quiz_correct');
-            sessionStorage.removeItem('quiz_total');
-            sessionStorage.removeItem('quiz_streak');
-            updateScoreDisplay();
+        function goNextQuestion() {
+            if (currentIndex + 1 < quizQuestions.length) {
+                currentIndex += 1;
+                renderQuestion(currentIndex);
+            } else {
+                showSummary();
+            }
+        }
+
+        function showSummary() {
+            document.getElementById('question-area').style.display = 'none';
+            const summaryBox = document.getElementById('summary-box');
+            const rate = sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0;
+
+            document.getElementById('summary-mode-text').innerText = `出題数: ${quizQuestions.length} 問`;
+            document.getElementById('summary-score-text').innerText = `${sessionCorrect} / ${sessionAnswered} 問正解`;
+            document.getElementById('summary-rate-text').innerText = `正答率: ${rate}%`;
+            summaryBox.style.display = 'block';
+        }
+
+        function resetSession() {
+            currentIndex = 0;
+            sessionCorrect = 0;
+            sessionAnswered = 0;
+            streak = 0;
+            document.getElementById('summary-box').style.display = 'none';
+            document.getElementById('question-area').style.display = 'block';
+            updateScoreboard();
+            renderQuestion(0);
         }
     </script>
 </body>
