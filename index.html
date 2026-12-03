@@ -66,7 +66,7 @@
     <details class="chapter-box">
         <summary class="chapter-header">
             <span>{{ ch.chapter }}</span>
-            <span class="chapter-count">{{ ch.items | length }} 件</span>
+            <span class="chapter-count">{{ ch['items'] | length }}項目</span>
         </summary>
         <div class="chapter-body">
             {% for h in ch.items %}
